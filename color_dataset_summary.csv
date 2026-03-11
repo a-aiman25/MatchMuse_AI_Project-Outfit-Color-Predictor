@@ -1,0 +1,13 @@
+metric,value,description
+total_samples,20000,Total number of color samples
+features_per_sample,30,Number of features per sample
+scheme_N/A,14128,Samples in N/A color scheme
+scheme_Cool,1986,Samples in Cool color scheme
+scheme_Neutral,1943,Samples in Neutral color scheme
+scheme_Warm,1943,Samples in Warm color scheme
+average_r,0.5423411210146188,Average red component (0-255)
+average_g,0.490343303563902,Average green component (0-255)
+average_b,0.46524752575040396,Average blue component (0-255)
+skin_tone_warm,0,Warm skin tone samples
+skin_tone_cool,0,Cool skin tone samples
+skin_tone_neutral,0,Neutral skin tone samples

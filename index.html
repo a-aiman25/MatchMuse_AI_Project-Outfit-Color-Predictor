@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MatchMuse</title>
+    <meta name="description"
+        content="Discover your perfect color palette with AI-powered fashion recommendations based on your skin tone and outfit." />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamont:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Sora:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <!-- Theme Toggle -->
+    <div class="theme-toggle" id="themeToggle">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5" />
+            <path
+                d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+        </svg>
+    </div>
+
+    <!-- Background Effects -->
+    <div class="bg-effects">
+        <div class="glow-orb"></div>
+        <div class="glow-orb"></div>
+        <div class="glow-orb"></div>
+    </div>
+
+    <!-- Home Page -->
+    <section id="home" class="page active">
+        <div class="container home-container">
+            <!-- Hero Background -->
+            <div class="hero-bg"></div>
+
+            <div class="hero-content">
+                <!-- Logo -->
+                <div class="logo-wrapper">
+                    <div class="logo-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <span class="logo-text">MatchMuse</span>
+                </div>
+
+                <!-- Badge -->
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    AI Color Analysis
+                </div>
+
+                <!-- Title -->
+                <div class="title-container">
+                    <h1 class="main-title">
+                        <span class="title-line">Discover Your</span>
+                        <span class="title-gradient">Perfect Palette</span>
+                    </h1>
+                    <p class="hero-subtitle">Upload your outfit and get instant color recommendations</p>
+                </div>
+
+                <!-- Feature Cards -->
+                <div class="feature-cards">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Neural Networks</h3>
+                            <p>Deep learning algorithms analyze color harmonies</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Skin Tone Analysis</h3>
+                            <p>Personalized recommendations for your complexion</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Instant Results</h3>
+                            <p>Get your color palette in seconds</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA -->
+                <button onclick="goToUpload()" class="btn-primary btn-large">
+                    <span>Start Styling</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M7 17L17 7M17 7H7M17 7V17" />
+                    </svg>
+                </button>
+
+                <!-- Stats -->
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <span class="stat-number">10K+</span>
+                        <span class="stat-label">Palettes Created</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">98%</span>
+                        <span class="stat-label">Accuracy Rate</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">2s</span>
+                        <span class="stat-label">Analysis Time</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Page -->
+    <section id="upload" class="page">
+        <div class="container upload-container">
+            <button onclick="goToHome()" class="back-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7" />
+                </svg>
+                Back to Home
+            </button>
+
+            <div class="section-header">
+                <h2>Upload Your Outfit</h2>
+                <p>Take or upload a photo of your outfit for AI color analysis</p>
+            </div>
+
+            <!-- Method Selection -->
+            <div class="method-selector">
+                <button class="method-btn active" data-method="upload">
+                    <i class="fas fa-upload"></i>
+                    Upload Photo
+                </button>
+                <button class="method-btn" data-method="camera">
+                    <i class="fas fa-camera"></i>
+                    Take Photo
+                </button>
+            </div>
+
+            <div class="upload-area">
+                <div class="drop-zone" id="dropZone">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>Drag & Drop Your Photo</h3>
+                    <p>or <span class="link-text">click to browse files</span></p>
+                    <p class="file-hint">Supports: JPG, PNG • Max 10MB</p>
+                    <input type="file" id="fileInput" accept="image/*" capture="environment" hidden />
+                </div>
+
+                <!-- Camera Preview -->
+                <div id="cameraPreview" class="camera-preview hidden">
+                    <div class="camera-container">
+                        <video id="cameraVideo" autoplay playsinline></video>
+                    </div>
+                    <div class="camera-controls">
+                        <button id="captureBtn" class="btn-primary">
+                            <i class="fas fa-camera"></i>
+                            Capture Photo
+                        </button>
+                        <button id="switchCameraBtn" class="btn-secondary">
+                            <i class="fas fa-sync-alt"></i>
+                            Switch Camera
+                        </button>
+                    </div>
+                    <canvas id="cameraCanvas" hidden></canvas>
+                </div>
+
+                <div id="preview" class="preview-area hidden">
+                    <div class="preview-header">
+                        <h4>Preview</h4>
+                        <button onclick="removeImage()" class="btn-icon">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div id="previewContent"></div>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="input-group">
+                    <label for="skinToneSelect">
+                        <i class="fas fa-user-circle"></i>
+                        Your Skin Tone
+                    </label>
+                    <select id="skinToneSelect" class="select-input">
+                        <option value="Neutral">Neutral - Balanced olive/beige undertones</option>
+                        <option value="Warm">Warm - Golden/peachy/yellow undertones</option>
+                        <option value="Cool">Cool - Pink/rosy/red undertones</option>
+                    </select>
+                    <p class="input-hint">💡 Not sure? <button onclick="goToSkinAnalysis()" class="btn-small">Analyze
+                            from photo</button></p>
+                </div>
+
+                <div class="input-group">
+                    <label for="genderSelect">
+                        <i class="fas fa-venus-mars"></i>
+                        Gender
+                    </label>
+                    <select id="genderSelect" class="select-input">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="garmentType">
+                        <i class="fas fa-tshirt"></i>
+                        Garment Type
+                    </label>
+                    <select id="garmentType" class="select-input">
+                        <optgroup label="Male">
+                            <option value="shirt_m">Shirt</option>
+                            <option value="jacket_m">Jacket/Hoodie</option>
+                            <option value="pants_m">Pants/Jeans</option>
+                        </optgroup>
+                        <optgroup label="Female">
+                            <option value="shirt_f">Shirt/Top</option>
+                            <option value="jacket_f">Jacket/Hoodie</option>
+                            <option value="pants_f">Jeans/Pants</option>
+                            <option value="skirt_f">Skirt</option>
+                            <option value="abaya_f">Abaya</option>
+                        </optgroup>
+                    </select>
+                </div>
+            </div>
+
+            <button id="predictBtn" class="btn-primary btn-large" disabled>
+                <i class="fas fa-magic"></i>
+                <span>Analyze & Get Suggestions</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Skin Analysis Page -->
+    <section id="skinAnalysis" class="page">
+        <div class="container skin-analysis-container">
+            <button onclick="goToHome()" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                Back to Home
+            </button>
+
+            <div class="section-header">
+                <h2>Advanced Skin Tone Analysis</h2>
+                <p>Get personalized color recommendations based on your skin tone</p>
+            </div>
+
+            <div class="analysis-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Upload Face Photo</h3>
+                        <p>Upload a clear photo of your face in natural light</p>
+                        <div class="upload-face-area">
+                            <div class="face-drop-zone" id="faceDropZone">
+                                <i class="fas fa-user-circle"></i>
+                                <p>Upload face photo</p>
+                                <input type="file" id="faceFileInput" accept="image/*" hidden />
+                            </div>
+                            <div id="facePreview" class="hidden"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>AI Analysis</h3>
+                        <p>Our AI will analyze your skin tone and undertones</p>
+                        <div id="analysisResults" class="hidden"></div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Get Recommendations</h3>
+                        <p>Based on your analysis, we'll suggest the best colors for you</p>
+                        <p class="input-hint">Your results will be automatically applied to your color analysis</p>
+                    </div>
+                </div>
+            </div>
+
+            <button id="analyzeSkinBtn" class="btn-primary btn-large" disabled>
+                <i class="fas fa-user-md"></i>
+                <span>Analyze Skin Tone</span>
+            </button>
+
+            <button onclick="goToUpload()" class="btn-secondary btn-large">
+                <i class="fas fa-arrow-right"></i>
+                <span>Continue to Outfit Analysis</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Result Page -->
+    <section id="result" class="page">
+        <div class="container result-container">
+            <button onclick="goToHome()" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                Back to Home
+            </button>
+
+            <div class="section-header">
+                <h2>Your AI Color Palette</h2>
+                <p id="resultDescription">Personalized color recommendations based on your outfit and garment selection
+                </p>
+            </div>
+
+            <!-- Result Controls -->
+            <div class="result-controls">
+                <button id="saveFavoriteBtn" class="btn-secondary">
+                    <i class="fas fa-star"></i>
+                    Save to Favorites
+                </button>
+                <button id="viewHistoryBtn" class="btn-secondary">
+                    <i class="fas fa-history"></i>
+                    View History
+                </button>
+            </div>
+
+            <div class="result-grid">
+                <div class="result-card">
+                    <div class="card-header">
+                        <h3>Your Photo</h3>
+                        <div class="badges">
+                            <span class="garment-badge" id="garmentBadge">Shirt</span>
+                        </div>
+                    </div>
+                    <div class="result-image-wrapper">
+                        <img id="resultImg" src="" alt="Your outfit" />
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <div class="card-header">
+                        <h3>Style Preview</h3>
+                        <div class="badges">
+                            <span class="skin-tone-badge" id="skinToneBadge">Neutral</span>
+                            <span class="gender-badge" id="genderBadge">Male</span>
+                        </div>
+                    </div>
+                    <div class="avatar-wrapper">
+                        <!-- Male Avatar -->
+                        <svg id="outfit-svg-male" viewBox="0 0 200 450" class="avatar-svg">
+                            <!-- Male Head -->
+                            <ellipse id="svg-head-male" cx="100" cy="65" rx="32" ry="38" fill="#E8D0B3" />
+
+                            <!-- Male Hair -->
+                            <ellipse cx="100" cy="50" rx="34" ry="30" fill="#8B4513" />
+                            <rect x="66" y="50" width="68" height="25" fill="#8B4513" />
+
+                            <!-- Male Neck -->
+                            <rect id="svg-neck-male" x="88" y="100" width="24" height="22" fill="#D8C0A3" rx="3" />
+
+                            <!-- Male Top/Shirt -->
+                            <path id="svg-top-male"
+                                d="M 65 122 L 58 128 L 58 260 L 142 260 L 142 128 L 135 122 Q 100 118 65 122 Z"
+                                fill="#E85D04" />
+
+                            <!-- Male Arms -->
+                            <ellipse id="svg-arm-left-male" cx="56" cy="185" rx="14" ry="55" fill="#E85D04"
+                                opacity="0.95" />
+                            <ellipse id="svg-arm-right-male" cx="144" cy="185" rx="14" ry="55" fill="#E85D04"
+                                opacity="0.95" />
+
+                            <!-- Male Hands -->
+                            <ellipse id="svg-hand-l-male" cx="56" cy="240" rx="11" ry="13" fill="#E8D0B3" />
+                            <ellipse id="svg-hand-r-male" cx="144" cy="240" rx="11" ry="13" fill="#E8D0B3" />
+
+                            <!-- Male Bottom (Pants) -->
+                            <path id="svg-bottom-male"
+                                d="M 62 260 L 68 415 L 92 415 L 98 260 M 102 260 L 108 415 L 132 415 L 138 260 Z"
+                                fill="#1a1a1a" />
+
+                            <!-- Male Shoes -->
+                            <ellipse id="svg-shoe-left-male" cx="80" cy="425" rx="22" ry="11" fill="#E85D04" />
+                            <ellipse id="svg-shoe-right-male" cx="120" cy="425" rx="22" ry="11" fill="#E85D04" />
+                        </svg>
+
+                        <!-- Female Avatar (REGULAR - UNCHANGED) -->
+                        <svg id="outfit-svg-female" viewBox="0 0 200 450" class="avatar-svg" style="display: none;">
+                            <!-- FACE AND NECK - ALWAYS VISIBLE (for both regular and abaya) -->
+                            <ellipse id="svg-head-female" cx="100" cy="60" rx="35" ry="40" fill="#F5E1C8" />
+                            <rect id="svg-neck-female" x="88" y="95" width="24" height="25" fill="#E5D1B8" rx="4" />
+
+                            <!-- Female Hair (Regular Mode Only) -->
+                            <ellipse cx="100" cy="45" rx="38" ry="35" fill="#8B4513" />
+                            <path d="M 62 50 Q 60 70 65 85" fill="#8B4513" stroke="#8B4513" stroke-width="8" />
+                            <path d="M 138 50 Q 140 70 135 85" fill="#8B4513" stroke="#8B4513" stroke-width="8" />
+
+                            <!-- Female Top/Shirt (Regular Mode) -->
+                            <path id="svg-top-female"
+                                d="M 65 120 L 60 125 L 60 240 L 140 240 L 140 125 L 135 120 Q 100 115 65 120 Z"
+                                fill="#E85D04" />
+
+                            <!-- Female Arms (Regular Mode) -->
+                            <ellipse id="svg-arm-left-female" cx="58" cy="175" rx="12" ry="50" fill="#E85D04"
+                                opacity="0.9" />
+                            <ellipse id="svg-arm-right-female" cx="142" cy="175" rx="12" ry="50" fill="#E85D04"
+                                opacity="0.9" />
+
+                            <!-- Female Hands (Regular Mode) -->
+                            <ellipse id="svg-hand-l-female" cx="58" cy="225" rx="10" ry="12" fill="#F5E1C8" />
+                            <ellipse id="svg-hand-r-female" cx="142" cy="225" rx="10" ry="12" fill="#F5E1C8" />
+
+                            <!-- Female Bottom (Pants/Skirt - Regular Mode) -->
+                            <path id="svg-bottom-female"
+                                d="M 65 240 L 70 410 L 90 410 L 95 240 M 105 240 L 110 410 L 130 410 L 135 240 Z"
+                                fill="#1a1a1a" />
+
+                            <!-- Female Shoes (Regular Mode) -->
+                            <ellipse id="svg-shoe-left-female" cx="80" cy="420" rx="20" ry="10" fill="#E85D04" />
+                            <ellipse id="svg-shoe-right-female" cx="120" cy="420" rx="20" ry="10" fill="#E85D04" />
+
+                            <!-- ENHANCED ABAYA (Full Body Coverage - Hidden by default) -->
+                            <g id="abaya-female" style="opacity: 0; pointer-events: none; transition: opacity 0.4s ease;">
+                                <!-- HIJAB/SCARF - Goes OVER the face (face still visible underneath) -->
+                                <!-- Main hijab covering head - rounded at top like egg shape -->
+                                <ellipse cx="100" cy="70" rx="42" ry="50" fill="#2C3E50" id="hijab-main" opacity="0.95"/>
+                                
+                                <!-- Side panels that go down beside face -->
+                                <path d="M 58 70 L 55 110 L 65 110 L 62 70 Z" fill="#2C3E50" id="hijab-side-left" opacity="0.95"/>
+                                <path d="M 142 70 L 145 110 L 135 110 L 138 70 Z" fill="#2C3E50" id="hijab-side-right" opacity="0.95"/>
+                                
+                                <!-- Chest panel - triangular drape in front -->
+                                <path d="M 65 110 L 100 125 L 135 110 L 135 140 L 65 140 Z" fill="#2C3E50" id="hijab-chest" opacity="0.95"/>
+
+                                <!-- FACE CUTOUT - Make face visible through hijab -->
+                                <ellipse cx="100" cy="82" rx="28" ry="34" fill="#F5E1C8" id="abaya-face-cutout"/>
+                                
+                                <!-- NECK CUTOUT - Make neck visible -->
+                                <rect x="90" y="112" width="20" height="8" fill="#E5D1B8" rx="2" id="abaya-neck-cutout"/>
+
+                                <!-- Abaya Body - enhanced shape -->
+                                <path d="M 60 140 Q 100 135 140 140 L 145 420 Q 100 425 55 420 Z" 
+                                      fill="#000000" id="abaya-body" />
+                                
+                                <!-- Long sleeves going down -->
+                                <ellipse cx="50" cy="240" rx="16" ry="95" fill="#000000" id="abaya-sleeve-left"/>
+                                <ellipse cx="150" cy="240" rx="16" ry="95" fill="#000000" id="abaya-sleeve-right"/>
+                                
+                                <!-- Hands at bottom of sleeves -->
+                                <ellipse cx="50" cy="335" rx="9" ry="11" fill="#F5E1C8" id="abaya-hand-left"/>
+                                <ellipse cx="150" cy="335" rx="9" ry="11" fill="#F5E1C8" id="abaya-hand-right"/>
+                                
+                                <!-- Bottom pants showing (black) -->
+                                <rect x="75" y="420" width="22" height="45" fill="#000000" rx="3" id="abaya-pant-left"/>
+                                <rect x="103" y="420" width="22" height="45" fill="#000000" rx="3" id="abaya-pant-right"/>
+                                
+                                <!-- Shoes -->
+                                <ellipse cx="86" cy="470" rx="16" ry="7" fill="#000000" id="abaya-shoe-left"/>
+                                <ellipse cx="114" cy="470" rx="16" ry="7" fill="#000000" id="abaya-shoe-right"/>
+                                
+                                <!-- Shadow -->
+                                <ellipse cx="100" cy="475" rx="50" ry="5" fill="#000000" opacity="0.2"/>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detected Colors -->
+            <div class="result-card" id="dominantColorsCard" style="display: none;">
+                <div class="card-header">
+                    <h3>Detected Colors</h3>
+                    <p class="card-subtitle">Click any color to generate new palette</p>
+                </div>
+                <div id="topColorsGrid" class="color-grid"></div>
+            </div>
+
+            <!-- Color Results -->
+            <div class="palette-section">
+                <div class="result-card base-card">
+                    <div class="card-header">
+                        <h3 id="currentGarmentTitle">Base Color</h3>
+                        <span class="suggestion-type" id="suggestionType">Your Garment</span>
+                    </div>
+                    <div class="base-color-display">
+                        <div id="baseColorDisplay" class="color-preview-large"></div>
+                        <div class="color-info">
+                            <p id="baseColorHex" class="color-hex">#E85D04</p>
+                            <p class="color-label" id="colorLabel">Your outfit color</p>
+                            <button onclick="copyToClipboard(document.getElementById('baseColorHex').textContent)"
+                                class="btn-small">
+                                <i class="fas fa-copy"></i>
+                                Copy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-card suggestions-card">
+                    <div class="card-header">
+                        <h3 id="suggestedGarmentTitle">Suggested Colors</h3>
+                        <p class="card-subtitle" id="suggestionSubtitle">Optimized for <span
+                                id="skinToneResult">Neutral</span> skin tone</p>
+                    </div>
+                    <div id="palette-container" class="color-grid"></div>
+                    <p class="palette-hint" id="paletteHint">💡 Click any color to preview it on the avatar</p>
+                </div>
+            </div>
+
+            <div class="result-controls">
+                <button onclick="goToUpload()" class="btn-primary">
+                    <i class="fas fa-redo"></i>
+                    Try Another Outfit
+                </button>
+                <button onclick="goToSkinAnalysis()" class="btn-secondary">
+                    <i class="fas fa-user-md"></i>
+                    Skin Analysis
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Favorites/History Modal -->
+    <div id="favoritesModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Your Saved Palettes</h3>
+                <button class="close-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-tabs">
+                <button class="tab-btn active" data-tab="favorites">Favorites</button>
+                <button class="tab-btn" data-tab="history">History</button>
+            </div>
+            <div class="modal-body">
+                <div id="favoritesTab" class="tab-content active">
+                    <div id="favoritesList" class="palette-list">
+                        <!-- Favorites will be loaded here -->
+                    </div>
+                </div>
+                <div id="historyTab" class="tab-content">
+                    <div id="historyList" class="palette-list">
+                        <!-- History will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
